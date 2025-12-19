@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الأمن السيبراني الحديثة</title>
+    <style>
+        :root {
+            --bg-dark: #080b10;
+            --card-bg: #11161d;
+            --accent-green: #00d285;
+            --text-gray: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .header-box {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header-box h1 {
+            font-size: 3rem;
+            background: linear-gradient(to bottom, #fff, var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* شبكة البطاقات */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* تصميم البطاقة الذكية */
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* التوهج الخلفي */
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(0, 210, 133, 0.08), transparent);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        /* العنوان */
+        .cyber-card h3 {
+            font-size: 1.6rem;
+            color: var(--accent-green);
+            margin: 0;
+            transition: 0.4s;
+            z-index: 2;
+        }
+
+        /* الشرح المخفي */
+        .cyber-card p {
+            position: absolute;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.4s ease;
+            color: var(--text-gray);
+            padding: 0 20px;
+            font-size: 1rem;
+            line-height: 1.6;
+            z-index: 2;
+        }
+
+        /* تأثير الـ Hover */
+        .cyber-card:hover {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 40px rgba(0, 210, 133, 0.1);
+            background: #0d1117;
+        }
+
+        .cyber-card:hover::before {
+            opacity: 1;
+        }
+
+        /* تحريك العنوان للأعلى عند الحوم */
+        .cyber-card:hover h3 {
+            transform: translateY(-70px);
+            font-size: 1.2rem;
+        }
+
+        /* إظهار الشرح */
+        .cyber-card:hover p {
+            opacity: 1;
+            transform: translateY(20px);
+        }
+
+        /* الخط الأخضر في الأسفل */
+        .cyber-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--accent-green);
+            transition: 0.4s;
+            transform: translateX(-50%);
+        }
+
+        .cyber-card:hover::after {
+            width: 70%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <h1>الأمن السيبراني</h1>
+        <p style="color: var(--text-gray)">استكشف مفاهيم الحماية الرقمية من خلال التفاعل مع البطاقات</p>
+    </div>
+
+    
+
+    <div class="grid-container">
+        <div class="cyber-card">
+            <h3>تشفير البيانات</h3>
+            <p>تحويل المعلومات إلى رموز غير مفهومة لمنع المتسللين من قراءتها حتى في حالة سرقتها.</p>
+        </div>
+
+        <div class="cyber-card">
+            <h3>اختبار الاختراق</h3>
+            <p>عملية محاكاة لهجوم حقيقي على الأنظمة لاكتشاف الثغرات وإصلاحها قبل استغلالها من المخترقين.</p>
+        </div>
+
+        <div class="cyber-card">
+            <h3>أمن السحابة</h3>
+            <p>مجموعة من التقنيات والسياسات المصممة لحماية البيانات والتطبيقات المستضافة في البيئات السحابية.</p>
+        </div>
+
+        <div class="cyber-card">
+            <h3>جدران الحماية</h3>
+            <p>أنظمة مراقبة تمنع حركة المرور غير المصرح بها من الدخول إلى الشبكة الخاصة بالمنظمة أو الفرد.</p>
+        </div>
+
+        <div class="cyber-card">
+            <h3>التوعية الأمنية</h3>
+            <p>تدريب العنصر البشري على اكتشاف رسائل التصيد الاحتيالي وأساليب الهندسة الاجتماعية الخطيرة.</p>
+        </div>
+
+        <div class="cyber-card">
+            <h3>الاستجابة للحوادث</h3>
+            <p>خطة طوارئ تهدف إلى احتواء الاختراقات الأمنية فور وقوعها وتقليل الخسائر والعودة للعمل سريعاً.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

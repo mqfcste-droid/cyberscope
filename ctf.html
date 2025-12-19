@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أدوات ومجالات الـ CTF</title>
+    <style>
+        :root {
+            --bg-dark: #080b10;
+            --card-bg: #11161d;
+            --accent-green: #00d285;
+            --text-gray: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .header-box {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header-box h1 {
+            font-size: 3rem;
+            background: linear-gradient(to bottom, #fff, var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .ctf-card {
+            background: var(--card-bg);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 40px 25px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* توهج خلفية البطاقة */
+        .ctf-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(0, 210, 133, 0.1), transparent);
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .ctf-card h3 {
+            font-size: 1.8rem;
+            color: var(--accent-green);
+            margin: 0;
+            transition: 0.5s;
+            z-index: 2;
+        }
+
+        /* محتوى الشرح والأدوات */
+        .content {
+            position: absolute;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.5s ease;
+            z-index: 2;
+            padding: 0 15px;
+        }
+
+        .content p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tool-badge {
+            background: rgba(0, 210, 133, 0.15);
+            color: var(--accent-green);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid rgba(0, 210, 133, 0.3);
+        }
+
+        /* تأثير الـ Hover */
+        .ctf-card:hover {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 50px rgba(0, 210, 133, 0.15);
+            transform: scale(1.02);
+        }
+
+        .ctf-card:hover::before {
+            opacity: 1;
+        }
+
+        .ctf-card:hover h3 {
+            transform: translateY(-90px);
+            font-size: 1.3rem;
+        }
+
+        .ctf-card:hover .content {
+            opacity: 1;
+            transform: translateY(20px);
+        }
+
+        .ctf-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 4px;
+            background: var(--accent-green);
+            transition: 0.5s;
+            transform: translateX(-50%);
+        }
+
+        .ctf-card:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <h1>مجالات وأدوات الـ CTF</h1>
+        <p style="color: var(--text-gray)">مرر الماوس لاستكشاف التخصص والأدوات المستخدمة فيه</p>
+    </div>
+
+    <div class="grid-container">
+        
+        <div class="ctf-card">
+            <h3>Web Security</h3>
+            <div class="content">
+                <p>اكتشاف ثغرات المواقع مثل الحقن وتخطي الصلاحيات.</p>
+                <div class="tools-list">
+                    <span class="tool-badge">Burp Suite</span>
+                    <span class="tool-badge">Sqlmap</span>
+                    <span class="tool-badge">Dirbuster</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ctf-card">
+            <h3>Reverse Eng</h3>
+            <div class="content">
+                <p>تحليل الملفات البرمجية وفهم منطقها لاستخراج الأسرار.</p>
+                <div class="tools-list">
+                    <span class="tool-badge">Ghidra</span>
+                    <span class="tool-badge">IDA Pro</span>
+                    <span class="tool-badge">Binary Ninja</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ctf-card">
+            <h3>Forensics</h3>
+            <div class="content">
+                <p>استخراج الأدلة الرقمية من الملفات، الصور، والذاكرة.</p>
+                <div class="tools-list">
+                    <span class="tool-badge">Autopsy</span>
+                    <span class="tool-badge">Volatility</span>
+                    <span class="tool-badge">ExifTool</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ctf-card">
+            <h3>Cryptography</h3>
+            <div class="content">
+                <p>فك رموز التشفير وتحليل الخوارزميات الرياضية.</p>
+                <div class="tools-list">
+                    <span class="tool-badge">CyberChef</span>
+                    <span class="tool-badge">Hashcat</span>
+                    <span class="tool-badge">John the Ripper</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ctf-card">
+            <h3>Pwnable / Exploitation</h3>
+            <div class="content">
+                <p>استغلال ثغرات الذاكرة للتحكم في الأنظمة البعيدة.</p>
+                <div class="tools-list">
+                    <span class="tool-badge">GDB</span>
+                    <span class="tool-badge">Pwntools</span>
+                    <span class="tool-badge">Metasploit</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ctf-card">
+            <h3>OSINT</h3>
+            <div class="content">
+                <p>جمع المعلومات المتاحة علناً على الإنترنت للوصول للهدف.</p>
+                <div class="tools-list">
+                    <span class="tool-badge">Maltego</span>
+                    <span class="tool-badge">Google Dorks</span>
+                    <span class="tool-badge">Shodan</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

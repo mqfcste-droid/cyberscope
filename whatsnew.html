@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز الثغرات والأخبار الأمنية</title>
+    <style>
+        :root {
+            --bg-dark: #080b10;
+            --card-bg: #11161d;
+            --accent-green: #00d285;
+            --danger-red: #ff4a4a;
+            --text-gray: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-green);
+            text-shadow: 0 0 15px rgba(0, 210, 133, 0.3);
+        }
+
+        /* تصميم قسم الثغرات */
+        .vuln-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .vuln-card {
+            background: var(--card-bg);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .vuln-card:hover {
+            border-color: var(--danger-red);
+            transform: scale(1.02);
+        }
+
+        .severity {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            background: rgba(255, 74, 74, 0.1);
+            color: var(--danger-red);
+        }
+
+        .vuln-card h3 {
+            margin-top: 10px;
+            color: #fff;
+        }
+
+        /* تصميم قسم الأخبار */
+        .news-section {
+            background: #0d1117;
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid #30363d;
+        }
+
+        .news-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #1e293b;
+            transition: 0.3s;
+        }
+
+        .news-item:last-child { border-bottom: none; }
+
+        .news-item:hover {
+            background: rgba(0, 210, 133, 0.02);
+            padding-right: 10px;
+        }
+
+        .date-badge {
+            min-width: 80px;
+            text-align: center;
+            background: var(--accent-green);
+            color: #000;
+            padding: 5px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .news-content h4 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+            color: #e2e8f0;
+        }
+
+        .news-content p {
+            margin: 0;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .live-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--danger-red);
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1><span class="live-indicator"></span> رادار الثغرات والأخبار</h1>
+        <p style="color: var(--text-gray)">متابعة حية لأحدث التهديدات الأمنية العالمية</p>
+    </header>
+
+    <h2 style="border-right: 4px solid var(--danger-red); padding-right: 15px; margin-bottom: 25px;">أشهر أنواع الثغرات</h2>
+    <div class="vuln-grid">
+        <div class="vuln-card">
+            <span class="severity">Critical</span>
+            <h3>SQL Injection</h3>
+            <p style="color: var(--text-gray)">ثغرة تسمح للمهاجم بالتحكم في قواعد البيانات واستخراج بيانات المستخدمين الحساسة.</p>
+        </div>
+        <div class="vuln-card">
+            <span class="severity">High</span>
+            <h3>Broken Auth</h3>
+            <p style="color: var(--text-gray)">ضعف في نظام التحقق من الهوية يسمح للمخترقين بانتحال صفة مستخدمين آخرين.</p>
+        </div>
+        <div class="vuln-card">
+            <span class="severity">Critical</span>
+            <h3>RCE (Remote Code Execution)</h3>
+            <p style="color: var(--text-gray)">أخطر أنواع الثغرات التي تمكن المهاجم من تشغيل أوامر برمجية على السيرفر عن بعد.</p>
+        </div>
+    </div>
+
+    <div class="news-section">
+        <h2 style="color: var(--accent-green); margin-bottom: 20px;">آخر الأخبار الأمنية</h2>
+        
+        <div class="news-item">
+            <div class="date-badge">19 DEC</div>
+            <div class="news-content">
+                <h4>اكتشاف حملة تصيد تستهدف محافظ العملات الرقمية</h4>
+                <p>حذر خبراء الأمن من حملة بريد إلكتروني معقدة تستخدم الذكاء الاصطناعي لسرقة كلمات سر المحافظ.</p>
+            </div>
+        </div>
+
+        <div class="news-item">
+            <div class="date-badge">18 DEC</div>
+            <div class="news-content">
+                <h4>تحديث أمني عاجل لمتصفح Chrome</h4>
+                <p>جوجل تطلق تحديثاً لإغلاق ثغرة من نوع Zero-day تم استغلالها بنشاط في الأيام الماضية.</p>
+            </div>
+        </div>
+
+        <div class="news-item">
+            <div class="date-badge">15 DEC</div>
+            <div class="news-content">
+                <h4>هجوم فدية يعطل أنظمة الرعاية الصحية</h4>
+                <p>مجموعة هكرز دولية تستخدم برمجيات فدية متطورة لتشفير بيانات مستشفيات كبرى والمطالبة بملايين الدولارات.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
